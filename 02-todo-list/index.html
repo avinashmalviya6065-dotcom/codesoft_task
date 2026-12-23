@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f6fa">
+<title>Momentum — Task Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="logo" href="#"><span class="logo-icon">✳</span> momentum<span>.</span></a>
+    <div class="workspace"><div class="workspace-avatar">A</div><div><b>Alex's workspace</b><small>Personal space</small></div><span class="dots">···</span></div>
+    <p class="side-label">WORKSPACE</p>
+    <nav class="side-nav">
+      <button class="side-link active" data-filter="all"><span>▦</span> All tasks <b id="sideAll">0</b></button>
+      <button class="side-link" data-filter="today"><span>◷</span> Today <b id="sideToday">0</b></button>
+      <button class="side-link" data-filter="upcoming"><span>▣</span> Upcoming</button>
+      <button class="side-link" data-filter="completed"><span>✓</span> Completed</button>
+    </nav>
+    <p class="side-label category-label">CATEGORIES <button id="addCategory" title="Add category">＋</button></p>
+    <div class="category-list" id="categoryList"></div>
+    <div class="sidebar-bottom"><div class="focus-card"><span class="focus-icon">✦</span><b>Small steps add up.</b><p>Keep showing up. You're doing great.</p></div><button class="theme-button" id="themeToggle"><span>◐</span> Switch appearance <kbd>☼</kbd></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">All tasks</b></div><div class="top-actions"><span class="today-date" id="todayDate"></span><div class="profile">A</div></div></header>
+    <div class="content">
+      <section class="welcome"><div><p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</p><h1 id="pageTitle">All tasks<span>.</span></h1><p class="subtitle">A clear mind starts with a clear plan. Let's make today count.</p></div><div class="welcome-mark">✳</div></section>
+      <section class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▦</span></div><strong id="totalCount">0</strong><small>Tasks in your workspace</small><div class="stat-line"><i id="totalBar"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Nicely done!</small><div class="stat-line green-line"><i id="completedBar"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Still on your list</small><div class="stat-line orange-line"><i id="pendingBar"></i></div></article>
+      </section>
+      <section class="task-panel">
+        <div class="panel-heading"><div><h2>Task overview</h2><p>Manage your priorities and keep moving forward.</p></div><button class="add-button" id="openAdd">＋ <span>Add new task</span></button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks..."></div><div class="filters"><select id="statusFilter" aria-label="Filter status"><option value="all">All status</option><option value="pending">Pending</option><option value="completed">Completed</option></select><select id="priorityFilter" aria-label="Filter priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select></div></div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty-state" id="emptyState"><div>✧</div><h3>No tasks found</h3><p>Add a task or change your filters to get started.</p><button class="add-button" id="emptyAdd">＋ Create a task</button></div>
+        <div class="list-footer"><span id="resultCount">Showing 0 tasks</span><button id="clearCompleted">Clear completed</button></div>
+      </section>
+      <footer>Made for focus, built for momentum. <span>✳</span></footer>
+    </div>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop">
+  <form class="task-modal" id="taskForm">
+    <div class="modal-head"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2 id="modalTitle">Create a task</h2></div><button type="button" class="close-button" id="closeModal" aria-label="Close">×</button></div>
+    <label for="taskTitle">Task title</label><input id="taskTitle" maxlength="90" placeholder="e.g. Finish project presentation" required>
+    <label for="taskDescription">Description <span>Optional</span></label><textarea id="taskDescription" rows="3" maxlength="220" placeholder="Add a few details..."></textarea>
+    <div class="form-row"><div><label for="taskCategory">Category</label><select id="taskCategory"><option>Personal</option><option>Work</option><option>Study</option><option>Health</option></select></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div></div>
+    <label for="taskDue">Due date</label><input id="taskDue" type="date">
+    <div class="modal-actions"><button type="button" class="cancel-button" id="cancelModal">Cancel</button><button type="submit" class="add-button" id="saveTask">Create task <span>→</span></button></div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>

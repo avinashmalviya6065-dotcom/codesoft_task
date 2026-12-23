@@ -1,0 +1,23 @@
+ALEX MORGAN
+Frontend Developer
+Email: hello@example.com | Location: India | Portfolio: alexmorgan.dev
+
+PROFILE
+Curious frontend developer focused on building responsive, accessible and user-friendly web experiences.
+
+SKILLS
+HTML5, CSS3, JavaScript, React, Responsive Design, Figma, Git, GitHub, VS Code.
+
+SELECTED PROJECTS
+Finova Dashboard — Responsive analytics dashboard interface.
+Form & Function — Modern responsive e-commerce concept.
+Daylight Weather — Weather interface concept built with JavaScript.
+
+EDUCATION
+Add your degree, institution, and graduation year here.
+
+EXPERIENCE
+Add internships, freelance work, or relevant experience here.
+
+NOTE
+This is editable sample CV content. Replace the sample identity and details with your own before submitting.

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f6">
+<title>Ledger — Personal Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar"><a class="brand" href="#"><span class="brand-icon">L</span> ledger<span>.</span></a><div class="side-profile"><div class="profile-avatar">A</div><div><b>Alex Morgan</b><small>Personal account</small></div><span>⌄</span></div>
+<p class="side-label">MENU</p><button class="side-item active" data-view="all"><span>▦</span> Overview</button><button class="side-item" data-view="income"><span>↙</span> Income</button><button class="side-item" data-view="expense"><span>↗</span> Expenses</button>
+<div class="sidebar-note"><span>✦</span><b>Money clarity,</b><b>one day at a time.</b><p>Track the little things. Understand the big picture.</p></div><div class="side-foot">LEDGER PERSONAL · 2026</div></aside>
+<main class="main"><header class="topbar"><div><span class="breadcrumb">Finance <b>/</b> <strong id="viewLabel">Overview</strong></span><h1>Good day, Alex <span>✳</span></h1></div><div class="top-right"><span id="currentDate"></span><div class="top-avatar">A</div></div></header>
+<div class="content">
+<section class="intro"><div><p class="eyebrow">YOUR MONEY, MADE SIMPLE</p><h2>Financial overview<span>.</span></h2><p>Every smart money decision starts with knowing where you stand.</p></div><button class="primary-btn" id="addTransaction">＋ Add transaction</button></section>
+<section class="summary-grid">
+<article class="summary-card balance-card"><div class="summary-top"><span>Current balance</span><span class="summary-icon">◈</span></div><strong id="balanceValue">₹0.00</strong><small><span class="balance-dot"></span> Income minus expenses</small><div class="balance-decoration">₹</div></article>
+<article class="summary-card"><div class="summary-top"><span>Total income</span><span class="summary-icon income-icon">↙</span></div><strong id="incomeValue">₹0.00</strong><small class="muted">Money received</small><div class="mini-track"><i id="incomeTrack"></i></div></article>
+<article class="summary-card"><div class="summary-top"><span>Total expenses</span><span class="summary-icon expense-icon">↗</span></div><strong id="expenseValue">₹0.00</strong><small class="muted">Money spent</small><div class="mini-track expense-track"><i id="expenseTrack"></i></div></article>
+</section>
+<section class="insight-row"><article class="insight-card"><div class="section-head"><div><h3>Cash flow</h3><p>Income vs expenses · All time</p></div><span class="chart-key"><i></i> Income <i></i> Expenses</span></div><div class="chart-area" id="cashChart"><div class="chart-empty">Add transactions to see your cash flow.</div></div></article>
+<article class="insight-card category-card"><div class="section-head"><div><h3>Spending by category</h3><p>Where your money goes</p></div></div><div id="categoryBreakdown" class="category-breakdown"><div class="chart-empty">Your category breakdown will appear here.</div></div></article></section>
+<section class="transactions-card"><div class="transactions-head"><div><h3>Recent transactions</h3><p>Keep an eye on your financial activity.</p></div><div class="transaction-tools"><input type="search" id="searchTransactions" placeholder="Search transactions..."><select id="categoryFilter"><option value="all">All categories</option></select><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select></div></div>
+<div class="table-wrap"><table><thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="amount-head">AMOUNT</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table><div class="empty-table" id="emptyTransactions"><div>◈</div><b>No transactions yet</b><p>Add your first income or expense to get started.</p><button class="primary-btn" id="emptyAdd">＋ Add transaction</button></div></div>
+<div class="table-footer"><span id="transactionCount">Showing 0 transactions</span><button id="clearTransactions">Clear all</button></div></section>
+<footer>Take control of your finances, one transaction at a time. <span>LEDGER ✳</span></footer>
+</div></main></div>
+<div class="modal-overlay" id="modalOverlay"><form class="modal" id="transactionForm"><div class="modal-title"><div><p class="eyebrow">RECORD YOUR MONEY</p><h2 id="modalHeading">Add transaction</h2></div><button type="button" id="closeModal" aria-label="Close">×</button></div>
+<div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>↗ Expense</span></label><label><input type="radio" name="type" value="income"><span>↙ Income</span></label></div>
+<label for="description">Description</label><input id="description" maxlength="65" placeholder="e.g. Monthly salary, groceries..." required>
+<div class="form-grid"><div><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" max="999999999" step="0.01" placeholder="0.00" required></div><div><label for="transactionCategory">Category</label><select id="transactionCategory"></select></div></div>
+<label for="transactionDate">Date</label><input id="transactionDate" type="date" required>
+<div class="modal-buttons"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveTransaction">Save transaction →</button></div>
+</form></div><div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
